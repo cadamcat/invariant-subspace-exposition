@@ -1,0 +1,3 @@
+theorem onL2 : OnL2
+theorem not_ISP : ¬ ISP
+theorem hilbert_space_form : HilbertSpaceForm

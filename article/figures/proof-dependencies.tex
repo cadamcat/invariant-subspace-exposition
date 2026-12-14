@@ -1,0 +1,31 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  proofnode/.style={draw=inkblue!60,fill=ruleblue!45,rounded corners=2pt,
+    align=center,font=\small,inner sep=4pt,minimum height=8mm,text width=30mm},
+  dependency/.style={-{Stealth[length=2mm]},draw=inkblue!85,semithick}
+]
+\node[proofnode] (multipliers) at (0,0) {Multipliers};
+\node[proofnode] (block) at (4,0) {Cyclic block\\\(S^d=\varepsilon y\)};
+\node[proofnode] (tower) at (8,0) {Tower\\ margin and errors};
+\node[proofnode] (reach) at (2,-1.3) {Reach};
+\node[proofnode] (split) at (6,-1.3) {Split};
+\node[proofnode] (fibers) at (2,-2.6) {Fibers\\ positive average};
+\node[proofnode] (splitting) at (6,-2.6) {Splitting\\ one polynomial};
+\node[proofnode] (limit) at (6,-3.9) {Limit\\ contradiction};
+\draw[dependency] (multipliers) -- (block);
+\draw[dependency] (block) -- (tower);
+\draw[dependency] (block.south) -- (reach.north);
+\draw[dependency] (block.south) -- (split.north);
+\draw[dependency] (reach) -- (fibers);
+\draw[dependency] (split) -- (splitting);
+\draw[dependency] (fibers) -- (splitting);
+\draw[dependency] (splitting) -- (limit);
+\draw[dependency] (tower.south) |- (limit.east);
+\end{tikzpicture}
+\caption{\emph{Interpretation.} Fibers supplies the family used in
+Splitting. The tower budgets the errors incurred in passing the
+resulting polynomial estimate to \(T\).
+\papersrc{\S\S3--5, pp.~2--4}}
+\label{fig:dependencies}
+\end{figure}
