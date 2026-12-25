@@ -17,10 +17,6 @@
 
 \providecommand{\sourcepath}[1]{}
 \newcommand{\papersrc}[1]{\cite[#1]{paper}}
-\newcommand{\classical}{\textit{Classical.}\enspace}
-\newcommand{\paperclaim}{\textit{Paper claim.}\enspace}
-\newcommand{\leansource}{\textit{Proved in the Lean source.}\enspace}
-\newcommand{\reading}{\textit{Interpretation.}\enspace}
 \newcommand{\code}[1]{\texttt{\detokenize{#1}}}
 \newcommand{\leanref}[1]{\csname lean:#1\endcsname}
 \newcommand{\leanloc}[4]{%
@@ -37,40 +33,35 @@
 \title{A proposed invariant subspace counterexample on \(\ell^2\)\\[0.35em]
 \large From finite blocks to an operator on a Hilbert space}
 \author{Yao Xu}
-\date{Version 1.0, 14 December 2026}
+\date{Version 1.2, 25 December 2026}
 
 \begin{document}
 \maketitle
 
 \section{A space that an operator leaves alone}
 
-\reading Imagine applying the same linear rule to a vector again and again.
+Imagine applying the same linear rule to a vector again and again.
 If the vector lies in an invariant subspace, every iterate stays in that
 subspace. Finding a nonzero proper closed invariant subspace therefore gives
 a smaller space on which the rule can be studied. On \(\ell^2\), the
 space of square-summable complex sequences, the conjecture asks whether
 every bounded linear rule has such a smaller space. \cite[Statement]{mathdb}
 
-\paperclaim The 2026 paper constructs a rule for which the answer is
-negative. For its operator, the linear combinations of the iterates of
-\emph{any} nonzero starting vector are dense in the whole space.
-\papersrc{\S1.1, Theorem 1.1, p.~1}
-
-\reading This article compares the statements and traces the argument from
-finite blocks to its Lean declarations. We have not yet rebuilt the Lean
-development ourselves. The label \emph{Proved in the Lean source} means
-we read the cited proof bodies in the pinned source. A later version will
-report our own build. \cite{leanrepo}
+The 2026 paper \emph{A counterexample to the invariant subspace problem on
+\(\ell^2\)} answers no. It constructs a rule for which the linear
+combinations of the iterates of \emph{any} nonzero starting vector are
+dense in the whole space, and it is accompanied by a proof in Lean.
+\papersrc{\S1.1, Theorem 1.1, p.~1} \cite{leanrepo}
 
 \subsection{Why the Hilbert-space case was hard}
 
-\classical The question grew out of work on operator structure by von
+The question grew out of work on operator structure by von
 Neumann and others. A closed invariant subspace \(M\) puts \(T\) in
 upper-triangular block form relative to \(H=M\oplus M^\perp\).
 The diagonal blocks describe the restriction to \(M\) and the induced
 operator on the quotient. \cite[Background]{mathdb} \cite{rr}
 
-\classical For a bounded linear \(T\), the closure of the span of
+For a bounded linear \(T\), the closure of the span of
 \(x,Tx,T^2x,\ldots\) is invariant by continuity. If a nonzero \(x\)
 belongs to a proper closed invariant subspace, its orbit span stays in
 that subspace. Thus a counterexample is exactly an operator for which
@@ -82,7 +73,7 @@ and proper.
 The conjecture is therefore concentrated on separable infinite-dimensional
 Hilbert spaces. \cite[Introduction]{rr,cp}
 
-\classical In Hilbert space, the unilateral shift gives an early example
+In Hilbert space, the unilateral shift gives an early example
 of invariant-subspace theory without eigenvectors. Under the identification
 of sequences with Taylor coefficients in the Hardy space \(H^2\), it
 acts by multiplication by \(z\). The subspace \(zH^2\) is invariant,
@@ -93,7 +84,7 @@ proved existence for nonscalar operators commuting with a nonzero
 compact operator. Each result gets its leverage from structure in the
 operator or its commutant. \cite{beurling,as,lomonosov}
 
-\classical For Banach spaces the universal assertion fails. Enflo
+For Banach spaces the universal assertion fails. Enflo
 constructed a counterexample, and Read independently gave
 counterexamples, including one on \(\ell^1\). There are also
 infinite-dimensional Banach spaces with the invariant-subspace
@@ -103,7 +94,7 @@ operator there commutes with its nonzero compact part, so Lomonosov's
 theorem applies. A scalar operator leaves every subspace invariant.
 \cite{enflo,read84,read85,ah,lomonosov}
 
-\reading The Banach-space examples left the Hilbert-space case open.
+The Banach-space examples left the Hilbert-space case open.
 Read's \(\ell^1\) is nonreflexive, so it is outside the isomorphism
 class of \(\ell^2\). The question is whether Hilbert geometry guarantees
 a nonzero proper closed invariant subspace for every bounded operator.
@@ -111,21 +102,27 @@ The construction in the paper uses that geometry through orthogonal sums
 and projections. \cite{cp,read85}
 \papersrc{\S4, p.~3}
 
+We first compare the statements in MathDB, in the paper and in Lean. We then
+follow the argument from finite blocks to the limit and point to the Lean
+declarations that carry each step. We read the Lean proofs that we cite and
+did not build them. Section~\ref{sec:status} says what the authors report and what
+we checked.
+
 \section{The conjecture and the formal statements}\label{sec:statements}
 
-\reading MathDB entry \#315900 formulates the conjecture for a separable
+MathDB entry \#315900 formulates the conjecture for a separable
 complex Hilbert space \(H\) of dimension at least two. Every bounded linear
 operator \(T\colon H\to H\) is to admit a closed linear subspace \(M\) with
 \(\{0\}\subsetneq M\subsetneq H\) and \(T(M)\subseteq M\). The entry also
 asks for a proof or a counterexample and gives the equivalent question on
 \(\ell^2(\N;\C)\) in terms of cyclic vectors. \cite[Statement]{mathdb}
 
-\paperclaim Theorem 1.1 asserts that there exists a bounded linear operator
+Theorem 1.1 of the paper asserts that there exists a bounded linear operator
 \(T\) on \(\ell^2(\N;\C)\) whose only closed invariant subspaces are
 \(\{0\}\) and \(\ell^2(\N;\C)\). The construction gives the additional
 bound \(\fnorm{T}\le 1\). \papersrc{\S1.1, Theorem 1.1, p.~1}
 
-\reading The statement module uses \code{↥(lp (fun _ : ℕ => ℂ) 2)} for
+The Lean statement module uses \code{↥(lp (fun _ : ℕ => ℂ) 2)} for
 the subtype of square-summable complex sequences, with its Hilbert-space
 structure supplied by Mathlib. A map of type \code{→L[ℂ]} is continuous
 complex-linear, equivalently bounded complex-linear. A \code{Submodule}
@@ -135,7 +132,7 @@ citations give the module and line numbers at the pinned revision.
 \leanref{l2}, \leanref{on-l2}, \leanref{isp}, \leanref{hilbert-form}.
 \VerbatimInput[fontsize=\footnotesize,frame=leftline,rulecolor=\color{ruleblue}]{generated/statement.txt}
 
-\leansource The solution exports three theorem signatures. Their proofs
+The Lean solution module exports three theorem signatures. Their proofs
 respectively use the main theorem, instantiate the universal assertion at
 \(\ell^2\) to derive a contradiction, and supply \(\ell^2\) as the witness
 for the existential assertion. The negation proof uses the separability
@@ -153,25 +150,25 @@ Source & Logical form & Correspondence \\
 MathDB \#315900 \cite[Statement]{mathdb} &
 Universal, with \(\dim H\ge 2\). Also gives the fixed-space cyclic-vector
 version. &
-\reading Equivalent to \code{ISP} using the finite-dimensional case and
+Equivalent to \code{ISP} using the finite-dimensional case and
 unitary equivalence. The cyclic-vector formulation is also equivalent.
 The Lean statement uses closed invariant subspaces. \\[3pt]
 Paper Theorem 1.1 \papersrc{\S1.1, p.~1} &
 An operator exists on the fixed complex space \(\ell^2(\N;\C)\). &
-\reading Exact mathematical match for \code{OnL2}. The contraction
+Exact mathematical match for \code{OnL2}. The contraction
 bound belongs to the construction. \\[3pt]
 \code{Solution.onL2} \leanref{solution-l2} &
 Proves \code{OnL2}, the fixed-space statement. &
-\reading Direct formal counterpart of Theorem 1.1. \\[3pt]
+Direct formal counterpart of Theorem 1.1. \\[3pt]
 \code{Solution.not_ISP} \leanref{solution-isp} &
 Negates the universal statement over separable infinite-dimensional
 complex Hilbert spaces in \code{Type}. &
-\reading One counterexample refutes the MathDB conjecture.
+One counterexample refutes the MathDB conjecture.
 The Lean proof uses \(\ell^2\) for that witness. \\[3pt]
 \code{Solution.hilbert_space_form} \leanref{solution-hilbert} &
 Asserts a counterexample on some separable infinite-dimensional complex
 Hilbert space in \code{Type}. &
-\reading Equivalent to the fixed-space theorem by unitary equivalence.
+Equivalent to the fixed-space theorem by unitary equivalence.
 The Lean witness is \(\ell^2\). \\
 \bottomrule
 \end{tabularx}
@@ -179,14 +176,14 @@ The Lean witness is \(\ell^2\). \\
 \label{tab:correspondence}
 \end{table}
 
-\classical Every separable infinite-dimensional complex Hilbert space has a
+Every separable infinite-dimensional complex Hilbert space has a
 countable orthonormal basis. A unitary carrying one such basis to another
 conjugates bounded operators and transports their closed invariant
 subspaces. In finite complex dimension at least two, a root of the
 characteristic polynomial gives an eigenvector whose line is a nonzero
 proper invariant subspace. \cite[Introduction]{cp}
 
-\reading Lean's \code{H : Type} fixes the universe of the carrier to
+Lean's \code{H : Type} fixes the universe of the carrier to
 level zero. The mathematical formulation in MathDB has no such
 restriction. A countable orthonormal basis identifies any separable
 infinite-dimensional complex Hilbert space with \(\ell^2\), so
@@ -195,10 +192,10 @@ that class, including carriers in other universes. This also explains
 why the existential form has the same mathematical force here.
 \leanref{isp}, \leanref{hilbert-form}. \cite[Introduction]{cp}
 
-\FloatBarrier
 \section{The proof in outline}\label{sec:overview}
 
-\paperclaim If an invariant subspace \(M\) is nonzero, choose a unit vector
+The paper argues by contradiction. If an invariant subspace \(M\) is nonzero,
+choose a unit vector
 \(\xi\in M\). If \(M\) is closed and proper, the orthogonal decomposition
 also gives a unit vector \(\zeta\in M^\perp\). Invariance implies
 \(q(T)\xi\in M\), hence \(\ip{q(T)\xi}{\zeta}=0\) for every polynomial
@@ -206,9 +203,26 @@ also gives a unit vector \(\zeta\in M^\perp\). Invariance implies
 constructs \(T\) and finds a polynomial whose matrix coefficient for these
 two vectors has positive real part. \papersrc{\S5, p.~4}
 
-\reading The proof solves two problems at once. A finite nilpotent block
-has a cyclic chain, which gives algebraic control over which vectors a
-polynomial can reach. Passing to an infinite Hilbert space also requires
+The paper explains its design by comparison with the construction that
+inspired it, which comes from OpenAI's work on hyperinvariant
+subspaces \cite{oai26} as summarized by Xie \cite[\S9.4.3]{xie}.
+(A hyperinvariant subspace is invariant under every operator that commutes
+with the given one.) Both constructions build an operator from shift-like
+blocks, and the invariant subspaces of each block form a chain. OpenAI's
+construction separates the blocks with projections that commute with the
+operator. An operator without invariant subspaces cannot have such
+projections, since the range of a commuting projection is invariant. The
+paper instead couples copies of a block by small perturbations, chosen so
+that polynomials in \(T\) can still act almost independently on them.
+\papersrc{\S7, p.~5}
+
+In our reading, the proof solves two problems at once. The first is
+algebraic. The invariant subspaces of a finite nilpotent block are the
+ranges \(\ran t^k\), one inside the next, so the block's cyclic chain shows
+exactly which vectors a polynomial can reach from a given one. The second
+is a matter of size. A finite block of dimension at least two always has a
+nonzero proper invariant subspace, so no such level is itself a
+counterexample, and passing to an infinite Hilbert space also requires
 \emph{norm} control. The construction earns a positive margin at one finite
 level and makes every later approximation error small relative to that
 margin. This allows the final polynomial to depend on \(\xi,\zeta\) and
@@ -216,7 +230,7 @@ the level of approximation. \papersrc{\S\S3--5, pp.~2--4}
 
 \input{figures/proof-dependencies.tex}
 
-\reading The same two ends of the direct sum recur throughout. Opposite
+The same two ends of the direct sum recur throughout. Opposite
 multipliers distinguish the first and last slots algebraically. Embedding the
 old space across both slots gives two coordinate maps that recover every old
 vector and satisfy a mean-square bound. Reach uses one slot as a source and
@@ -225,9 +239,23 @@ slots. \papersrc{Lemmas 3.1--3.2 and \S4, pp.~2--3}
 
 \section{The finite-dimensional step}\label{sec:finite}
 
+This section follows Sections 2 and 3 of the paper. The Lean proof takes the
+same route \cite[How the files follow the paper]{leanrepo}, and we say where
+its statements or its details differ.
+
 \subsection{Blocks and polynomial estimates}
 
-\paperclaim A block is a Hilbert space \(K\) of dimension \(d\ge1\)
+The building block of the construction is an operator on a finite-dimensional
+space that moves each basis vector to the next one,
+\(e\to te\to t^2e\to\cdots\to0\). In our reading, the useful picture is a row
+of \(d\) places. A vector stands at the place of its first nonzero
+coordinate. Polynomials in \(t\) cannot move it backward, and they can turn
+it into any vector that stands at the same place or further on. This settles
+which vectors can be reached. It says nothing about the size of the
+polynomial that does it, and the basis need not even be orthogonal.
+\papersrc{\S2, p.~2} The estimates below are there to control that size.
+
+Precisely, a block is a Hilbert space \(K\) of dimension \(d\ge1\)
 with \(t^d=0\) and a vector \(e\) such that
 \(e,te,\ldots,t^{d-1}e\) is a basis, which may be nonorthogonal.
 For \(0\le k\le d\), the last \(d-k\) basis vectors span both
@@ -238,7 +266,7 @@ in its nilpotent part. Thus applying polynomials in \(t\) to \(v\)
 gives the whole tail \(\C[t]v=\ran t^k\).
 \papersrc{\S2, identity (B), p.~2}
 
-\paperclaim Set \(I(t)=t^2\C[t]\) and let \(I_1(t)\) be its
+Set \(I(t)=t^2\C[t]\) and let \(I_1(t)\) be its
 operator-norm unit ball. The powers \(t^2,\ldots,t^{d-1}\) are linearly
 independent, as seen by applying them to \(e\). Each \(A\in I_1(t)\)
 therefore has a unique representative \(A=t^2p_A(t)\) with coefficients
@@ -254,15 +282,15 @@ and using \(j+2\le 2(j+1)\) gives
 \end{equation}
 \papersrc{\S2, equation (1), p.~2}
 
-\reading The square in \(I(t)\) anticipates Split. The sign operator on
+In our reading, the square in \(I(t)\) anticipates Split. The sign operator on
 the slots has values \(-1,0,1\). A polynomial that selects one end and
 vanishes on the interior and the other end needs degree at least two.
 Replacing the sign operator by the signed operator \(t\) in each slot
-leads to a factor of \(t^2\) in the selected slot. The new block can
+leads to a factor of \(t^2\) in the selected slot. The next block can
 supply that factor with polynomials of its own.
 \papersrc{\S3, Lemma 3.2(c), p.~3}
 
-\reading Lean's \code{IsBlock} uses a cyclic vector with annihilator
+Lean's \code{IsBlock} uses a cyclic vector with annihilator
 ideal \((z^d)\). Its definition permits size zero, and \code{lemma2}
 requires positive old block size separately. The specification of
 \code{Lconst} asks for a bound \(L\ge1\) and a suitable polynomial for
@@ -272,7 +300,7 @@ the required bound, without a degree constraint.
 \leanref{block}, \leanref{lemma2}, \leanref{coeff-bound}, \leanref{coeff}.
 \papersrc{\S2, p.~2}
 
-\leansource \code{IsBlock.reach} gives the consequence of the range
+In the Lean source, \code{IsBlock.reach} gives the consequence of the range
 chain used later. If \(t^kv=0\), \(\xi\notin\ran t^k\), and
 \(2k+1\le d\), some \(A\in I(t)\) satisfies \(A\xi=v\).
 \code{Lconst_spec} supplies the coefficient bound for each \(A\in I_1(t)\).
@@ -282,7 +310,28 @@ Three evaluation lemmas give the estimates in \cref{eq:coeff}.
 
 \subsection{Small multipliers, a long cyclic chain}
 
-\paperclaim Lemma 3.1 takes \(d\ge1\) and \(0<\tau\le1\). It gives
+The next block is made from \(D\) copies of the old one, placed in \(D\)
+orthogonal slots. When the old operator acts in every slot, there are \(D\)
+separate chains of length \(d\), and no polynomial passes from one slot to
+another. The paper couples the slots by a small perturbation
+\papersrc{\S7, p.~5}: the enlarged operator \(S\) takes an extra small step
+from the end of each chain to the start of the next, so that \(D\) short
+chains become one chain of length \(dD\).
+\papersrc{\S3, The operator \(S\), pp.~2--3}
+
+In our reading, the difficulty is to join the chains so that \(S\) can still
+tell the two end slots apart. The chains are built with an auxiliary operator
+\(y\), which acts as \(-t\) in the first slot, as \(t\) in the last, and
+almost as zero in between, apart from a small shift from slot to slot. The
+joined chain satisfies \(S^d=\varepsilon y\), so every polynomial in \(y\) is
+also a polynomial in \(S\). For the chain to end after exactly \(D\) pieces,
+\(y^D\) must vanish. The end multipliers \(-1\) and \(1\) alone would in
+general prevent this, because together they contribute the factor
+\(1-z^2\). Lemma 3.1 cancels that factor modulo \(z^d\) with many small
+multipliers in the slots between them, which is one reason why the chain is
+so long.
+
+Lemma 3.1 of the paper takes \(d\ge1\) and \(0<\tau\le1\). It gives
 \(D\ge2d+1\) complex numbers \(u_j\) with \(u_0=-1\), \(u_{D-1}=1\)
 and \(|u_j|\le\tau\) at the intermediate positions, satisfying
 \begin{equation}\label{eq:mult}
@@ -310,7 +359,7 @@ Here \(|\lambda|^{-m}<\tau^{-m}\le\tau^{-d}\). Repeating the factors
 \cref{eq:mult} and the required slot count.
 \papersrc{\S3, Lemma 3.1, p.~2}
 
-\reading The paper counts \(d-1\) factor positions. Since the
+The paper counts \(d-1\) factor positions. Since the
 truncation keeps only even powers, it can have smaller degree, for
 example when \(d\) is even. A zero multiplier contributes the factor
 \(1\), so the unused positions can be filled with zeros. The Lean proof
@@ -319,7 +368,7 @@ statement also accepts exponent zero and any positive bound, using the
 smaller of that bound and one in the root estimate.
 \papersrc{\S3, Lemma 3.1, p.~2} \leanref{multipliers}.
 
-\paperclaim Lemma 3.2 takes a block \((K,t)\) with \(\tau>0\) and
+Lemma 3.2 takes a block \((K,t)\) with \(\tau>0\) and
 \(\fnorm{t}+\tau\le1\). On an orthogonal sum \(K^D\), let \([b]_j\)
 mean \(b\) in slot \(j\), let \(x=t\otimes 1\) act in every slot,
 and set \(V^-v=\sqrt2\,v_0\) and \(V^+v=\sqrt2\,v_{D-1}\).
@@ -336,7 +385,7 @@ with the following properties.
 \end{description}
 \papersrc{\S3, Lemma 3.2, p.~2}
 
-\paperclaim Use the multipliers to define
+For the proof, use the multipliers to define
 \((yv)_j=u_jtv_j+\tau v_{j-1}\), with \(v_{-1}=0\).
 Then \(xy=yx\) and \(x^d=0\). For vectors in the subspace with
 the first \(i\) slots zero, \(y-u_i x\) also kills slot \(i\).
@@ -345,7 +394,7 @@ by using the coefficients of \cref{eq:mult}. Positive powers of \(x\)
 below \(d\) have zero coefficient and \(x^d=0\) kills all higher ones,
 leaving \(y^D=0\). \papersrc{\S3, proof of Lemma 3.2, p.~2}
 
-\paperclaim Put \(g_{ij}=x^iy^j[e]_0\) for \(0\le i<d\),
+Put \(g_{ij}=x^iy^j[e]_0\) for \(0\le i<d\),
 \(0\le j<D\). Their span contains slot zero and is invariant under
 \(x,y\). The identity \((y-u_jx)[b]_j=\tau[b]_{j+1}\) for \(j<D-1\)
 shows that this span contains every slot. The \(Q=dD\) vectors
@@ -355,7 +404,7 @@ chain. Define \(Rg_{d-1,j}=g_{0,j+1}\), with the last image zero, and
 let \(R\) vanish on the other basis vectors.
 \papersrc{\S3, proof of Lemma 3.2, p.~2}
 
-\paperclaim Fixing \(R\) before choosing \(\varepsilon>0\) allows
+Fixing \(R\) before choosing \(\varepsilon>0\) allows
 \(\varepsilon\fnorm R\le\tau\) in the original Hilbert norm.
 The operator \(S=x+\varepsilon R\) joins the chains in order, picking up
 one factor of \(\varepsilon\) each time the slot index increases. Hence
@@ -366,21 +415,31 @@ On every basis vector, \(S^dg_{ij}=\varepsilon g_{i,j+1}
 \(S^d=\varepsilon y\), and the choice of \(\varepsilon\) proves (a).
 \papersrc{\S3, Lemma 3.2(a), pp.~2--3}
 
-\leansource \code{yOp_pow_eq_zero} proves the nilpotence of \(y\) using
+In the Lean source, \code{yOp_pow_eq_zero} proves the nilpotence of \(y\) using
 the flag product and the homogenized polynomial congruence.
 \code{exists_chain} proves \(S^d=\varepsilon y\) and uses that identity to
 get \(S^Q=0\). The old block size is \code{q} and the count of slots
 is \code{d + 1} in the concrete step.
 \leanref{y-nilpotent}, \leanref{chain}, \leanref{lemma2}.
-
-\reading The abstract chain lemma lists \(D\ge1\) as \code{_hD} and
+The abstract chain lemma lists \(D\ge1\) as \code{_hD} and
 its proof body leaves that parameter unused. The step used in the
 tower supplies at least three slots.
 \leanref{chain}, \leanref{lemma2}.
 
 \subsection{Reach gives a positive margin}
 
-\paperclaim The first slot of \(y^dv\) is zero for every \(v\),
+Reach and Split are the two properties that the final argument uses.
+\papersrc{\S1.2, p.~1} Reach turns the length of the chain into a
+positive number \(\mu\). In our reading, the picture is again a row of places, now \(Q=dD\) of them. A vector
+whose first slot is nonzero stands among the first \(d^2\) places, and the
+vectors of the last slot lie in the last \(d^2\). Since \(D\ge2d+1\), there is
+room between the two, so a polynomial in \(S\), even one divisible by
+\(S^2\), can carry the given vector to any vector of the last slot. This gives
+a polynomial for each pair of vectors separately. Compactness then gives one
+bound \(\mu>0\) for all eligible pairs. This is the margin that later
+levels must not use up.
+
+The first slot of \(y^dv\) is zero for every \(v\),
 since it equals \((-t)^dv_0\). In the last slot the shift drops out
 and \(u_{D-1}=1\), so \(y[b]_{D-1}=[tb]_{D-1}\).
 Thus \(y^d[b]_{D-1}=0\). Using \(S^{d^2}=\varepsilon^d y^d\),
@@ -398,7 +457,7 @@ This gives \(A_0\in I(S)\) with \(A_0v=[w_{D-1}]_{D-1}\) and
 so \(A_0/\fnorm{A_0}\) is an eligible contraction.
 \papersrc{\S3, Lemma 3.2(b), p.~3}
 
-\paperclaim On the eligible pairs from (b), define
+On the eligible pairs from (b), define
 \(\phi(v,w)=\max_{A\in I_1(S)}\operatorname{Re}\ip{Av}{w}\).
 The maximum exists by compactness of \(I_1(S)\). The estimate
 \[
@@ -412,7 +471,7 @@ The positive continuous function \(\phi\) therefore has a positive
 minimum \(\mu\) on this set.
 \papersrc{\S3, Lemma 3.2(b), pp.~2--3}
 
-\leansource \code{qual_reach} obtains a nonzero matrix coefficient,
+In the Lean source, \code{qual_reach} obtains a nonzero matrix coefficient,
 and \code{reach_of_qual} uses a rescaled phase to make its real part
 positive with operator norm at most one. The compactness argument uses
 increasing open sets indexed by the thresholds \(1/(m+1)\). One
@@ -423,7 +482,18 @@ coefficient. \leanref{qual-reach}, \leanref{reach-uniform}.
 
 \subsection{Split gives separate actions on the two ends}
 
-\paperclaim Let \(E_-\) and \(E_+\) project onto the first and last
+When \(t\) acts in every slot, a polynomial does the same thing in each of
+them. Split asks for one polynomial in \(S\) that comes close to \(A_-\) in
+the first slot, to \(A_+\) in the last and to zero in between. This is how the
+paper lets polynomials ``act almost independently'' on the copies.
+\papersrc{\S7, p.~5} In our reading, one point needs an explanation. The
+operator \(S\) is close to \(x\), so how can a polynomial in \(S\) behave so
+differently from one in \(x\)? The answer is that its coefficients may be
+large. We have \(x^d=0\), while \(\varepsilon^{-1}S^d=y\), where
+\(\varepsilon\) may be very small, and \(y\) carries the sign that tells the
+two ends apart. The operator norm of the resulting polynomial stays at most one.
+
+Let \(E_-\) and \(E_+\) project onto the first and last
 slots, and set \(\sigma=E_+-E_-\), \(Z=x\sigma\).
 As \(E_+E_-=E_-E_+=0\), the polynomial
 \((\sigma^2\pm\sigma)/2\) selects \(E_\pm\).
@@ -444,9 +514,9 @@ Therefore \(W_\pm=(y^2\pm Sy)/2\) is within \((9/2)\tau\) of
 Both exponents are at least two, so \(W_\pm\in I(S)\).
 \papersrc{\S3, Lemma 3.2(c), p.~3}
 
-\paperclaim For \(A_\pm=t^2p_\pm(t)\in I_1(t)\) set
+For \(A_\pm=t^2p_\pm(t)\in I_1(t)\) set
 \[
- C=p_-(x)x^2E_-+p_+(x)x^2E_+,qquad
+ C=p_-(x)x^2E_-+p_+(x)x^2E_+,\qquad
  G_0=p_-(S)W_-+p_+(S)W_+ .
 \]
 Here \(C\) is the intended two-slot action. For each sign, the difference
@@ -459,10 +529,10 @@ dividing \(G_0\) by \(1+\beta\) gives \(G\in I_1(S)\) and
 \(\fnorm{G-C}\le\beta\fnorm G+\beta\le 24L(t)\tau\).
 \papersrc{\S3, Lemma 3.2(c), p.~3}
 
-\leansource \code{split} accepts the properties of \(S\) just used and
+The Lean theorem \code{split} accepts the properties of \(S\) just used and
 allows a complex shift weight of modulus at most \(\tau\).
 \code{lemma2} sets the shift weight to \(\tau\) and returns the
-perturbation bound, Reach, Split and the size of the new block together.
+perturbation bound, Reach, Split and the size of the enlarged block together.
 \leanref{split}, \leanref{lemma2}.
 
 
@@ -470,7 +540,17 @@ perturbation bound, Reach, Split and the size of the new block together.
 
 \subsection{Choosing each error after the previous margins}
 
-\paperclaim Start with \(K_0=\C\), \(T_0=0\), and \(\tau_0=\mu_0=1\).
+The paper's abstract describes the tower in one sentence: each space is an
+orthogonal sum of copies of the one before, and each operator is a small
+perturbation of the previous operator acting in every copy.
+\papersrc{abstract, p.~1} The paper notes that acting in every copy is
+different from extending by zero. \papersrc{\S4, p.~3} In our reading, this is
+what makes the limit work. When an operator is repeated in every copy, a
+perturbation of size \(\tau\) at one level is a perturbation of size \(\tau\)
+on the whole space, so the extended operators converge in norm as soon as the
+\(\tau_n\) are summable.
+
+The paper starts with \(K_0=\C\), \(T_0=0\), and \(\tau_0=\mu_0=1\).
 At level \(n\), choose \(0<\tau_{n+1}\le\tau_n/2\) using the known
 coefficient bound \(L_n=L(T_n)\) and the existing margins. Set
 \[
@@ -490,13 +570,13 @@ For \(m>n\) the choice ensures \(\gamma_m\le2^{-m-2}\mu_n\), whence
 \]
 \papersrc{\S4, equation (2), p.~3}
 
-\reading The order avoids a circular choice. The error \(\gamma_{n+1}\)
-is budgeted against margins already known through level \(n\). The new
-\(\mu_{n+1}\) controls the errors from level \(n+2\) onward, so the step
+The order avoids a circular choice. The error \(\gamma_{n+1}\)
+is budgeted against margins already known through level \(n\). The next
+margin \(\mu_{n+1}\) controls the errors from level \(n+2\) onward, so the step
 can return any positive margin.
 \papersrc{\S4, p.~3}
 
-\paperclaim The embedding of \(K_{m-1}\) in \(K_m\) sends \(b\) to
+The embedding of \(K_{m-1}\) in \(K_m\) sends \(b\) to
 \(([b]_0+[b]_{D-1})/\sqrt2\). Both \(V_m^-\) and \(V_m^+\) are left
 inverses on the embedded space, and
 \[
@@ -510,7 +590,7 @@ at most \(\tau_{n+1}\), so their norm limit \(T\) has \(\fnorm{T}\le1\)
 and \(\fnorm{T-\widehat T_n}\le 2\tau_{n+1}\).
 \papersrc{\S4, equations (3)--(4), p.~3}
 
-\leansource \code{Level.exists_next} chooses the smaller of half the
+In the Lean source, \code{Level.exists_next} chooses the smaller of half the
 previous tolerance and the tolerance imposed by the running minimum of
 the margins. \code{tower} packages the recursive construction as a
 \code{Tower}. Its fields include the bounds used for the successive
@@ -520,7 +600,20 @@ operators, polynomial evaluations and the two-slot embeddings.
 
 \subsection{Fibers and Splitting}
 
-\paperclaim Fix \(n\ge1\) so that \(a=P_{n-1}\xi\) and
+The unit vectors \(\xi\) and \(\zeta\) need not lie in any \(K_n\), while
+Reach speaks about vectors at one fixed finite level. The paper closes the
+argument in three steps, which it calls Fibers, Splitting and Limit.
+\papersrc{\S1.2, p.~1} In our reading, Fibers goes down the tower and
+Splitting comes back up. Going down from level \(N\) to level \(n\), one
+chooses the first or the last slot at each level, so each string of choices is
+a path. Along at least half of the paths the two vectors still look like their
+level-\((n-1)\) approximations, and there Reach applies. It may give a
+different polynomial on each path. Coming back up, Split merges two families
+into one at each level, until a single polynomial at level \(N\) remains. Its
+error is paid once per level and not once per path, which is why the sum of
+the \(\gamma_m\) controls the total.
+
+Fix \(n\ge1\) so that \(a=P_{n-1}\xi\) and
 \(b=P_{n-1}\zeta\) approximate the unit vectors to within \(1/8\),
 with \(P_j\) the orthogonal projection onto \(K_j\). For \(N\ge n\)
 write \(v=P_N\xi\) and \(w=P_N\zeta\). Then
@@ -555,7 +648,7 @@ Thus
 \]
 \papersrc{\S5, Fibers, p.~4}
 
-\leansource \code{Tower.fibers} estimates each summand before averaging.
+In the Lean source, \code{Tower.fibers} estimates each summand before averaging.
 For a path on which either distance reaches \(1/4\), the expression
 \(\mu_n(1-16\fnorm{V^sv-a}^2-16\fnorm{V^sw-b}^2)\) is nonpositive.
 On the other paths Reach bounds the coefficient by at least \(\mu_n\),
@@ -563,7 +656,7 @@ which bounds the same expression from above. Averaging this pointwise
 lower bound and using \cref{eq:fibers} yields \(\mu_n/2\).
 \leanref{fibers}.
 
-\paperclaim Splitting approximates \(C\) by a single contraction
+Splitting approximates \(C\) by a single contraction
 \(A\in I_1(T_N)\). Sort the sign strings by their top sign \(s_N\).
 Each sign accounts for half the strings. If \(C_-\) and \(C_+\) are the
 two conditional averages at level \(N-1\), then
@@ -578,14 +671,21 @@ two errors in operator norm. Applying Split at level \(N\) adds
 \(\fnorm{A-C}\le\rho_N=\sum_{n<m\le N}\gamma_m\).
 \papersrc{\S5, Splitting, p.~4}
 
-\leansource \code{Tower.Cop} defines the recursion by the top sign, and
+In the Lean source, \code{Tower.Cop} defines the recursion by the top sign, and
 \code{Tower.inner_Cop} proves the averaging identity for its matrix
 coefficients. \code{Tower.splitting} accumulates the errors by induction.
 \leanref{cop}, \leanref{inner-cop}, \leanref{splitting}.
 
 \subsection{The final comparison and the two limit constructions}
 
-\paperclaim Let \(A=q(T_N)\) be the contraction from Splitting, with
+The last step passes from level \(N\) to the whole space. In our reading, the
+point to watch is what stays fixed, namely the level \(n\) and its margin
+\(\mu_n\). The polynomial \(q\) may change with \(N\), and nothing is claimed
+about a limit of these polynomials. A contradiction needs only one polynomial
+with \(\ip{q(T)\xi}{\zeta}\ne0\), so it is enough that for one large \(N\) all
+the losses together stay below the margin.
+
+Let \(A=q(T_N)\) be the contraction from Splitting, with
 \(q(z)=z^2p_A(z)\) as in \cref{eq:coeff}. Repeating the action of \(A\)
 through the tower gives \(\widehat A=q(\widehat T_N)\) with
 \(\fnorm{\widehat A}\le1\) and \(\widehat A v=Av\).
@@ -609,7 +709,9 @@ The level \(n\) stays fixed and \(\delta_N\to0\). For large \(N\)
 this contradicts the vanishing of every polynomial matrix coefficient.
 \papersrc{\S5, Limit, p.~4}
 
-\leansource The formal construction builds compatible isometries
+The Lean proof reaches the limit by another route, which the paper names as
+the main difference between the two: the operators \(\widehat A\) are not
+built. \papersrc{\S6, p.~4} The formal construction builds compatible isometries
 \(J_m\colon K_m\to\ell^2\) by extending orthonormal bases and mapping
 them to the coordinate vectors. It forms \(T\) as the strong limit of
 the contractions \(J_m T_m J_m^*\), the extensions by zero. On every
@@ -619,16 +721,16 @@ The resulting \(T\) is a contraction and satisfies
 \(\fnorm{TJ_m u-J_mT_m u}\le2\tau_{m+1}\fnorm u\).
 \leanref{embed}, \leanref{limit-op}.
 
-\leansource For \(p(z)=\sum_j c_jz^j\), write
+For \(p(z)=\sum_j c_jz^j\), write
 \(\ell(p)=\sum_j j|c_j|\). Telescoping the powers on either side of
 \(J_N\) gives the polynomial error on the embedded level, at most
 \(2\ell(p)\tau_{N+1}\fnorm u\). To bound \(\fnorm{p(T)}\) globally,
-the source combines the evaluation estimate at each later level with
+the Lean source combines the evaluation estimate at each later level with
 the sum of the finite-level norm differences. This gives
 \(\fnorm{p(T)}\le\fnorm{p(T_N)}+2\ell(p)\tau_{N+1}\)
 by density. \leanref{poly-intertwine}, \leanref{poly-limit}.
 
-\leansource \code{Tower.limit_step} specializes those two inequalities
+The Lean theorem \code{Tower.limit_step} specializes those two inequalities
 to \(q(z)=z^2p_A(z)\). The shift of coefficients gives
 \(\ell(q)\le2L_N\), so \(2\ell(q)\tau_{N+1}\le\gamma_{N+1}\).
 Since \(\fnorm{q(T_N)}\le1\) and \(\gamma_{N+1}\le1/8\),
@@ -638,11 +740,12 @@ polynomial matrix coefficients vanish, the resulting inequality is
 \(\mu_n/4\le2\delta_N\) for every \(N\ge n\).
 \leanref{poly-weight}, \leanref{gamma-small}, \leanref{limit-step}.
 
-\leansource \code{Tower.no_invariant_subspace} takes the limit.
-The main theorem instantiates the argument on \(\ell^2\).
+Finally, \code{Tower.no_invariant_subspace} takes the limit.
+The main Lean theorem instantiates the argument on \(\ell^2\).
 \leanref{no-invariant}, \leanref{main}.
 
-\reading For a fixed tower embedded in one Hilbert space, the two
+In our reading, the two routes give the same operator when they start from the
+same data. For a fixed tower embedded in one Hilbert space, the two
 extension procedures agree on \(K_m\) at stage \(m\). They therefore
 have the same pointwise limit on every fixed \(K_n\), and hence on the
 whole space by density. This comparison concerns the extension
@@ -655,9 +758,7 @@ force compactness and bring the limit under Aronszajn--Smith.
 
 \subsection{How the ingredients work together}
 
-\reading The paper attributes the shift-like blocks with a chain of
-invariant subspaces to inspiration from earlier work on the
-hyperinvariant-subspace problem. In this construction the small interior
+In our reading, the ingredients fit together as follows. The small interior
 multipliers cancel the low polynomial terms contributed by the two ends.
 That cancellation lets a power of the enlarged cyclic block recover the
 auxiliary slot operator. Split uses that identity to approximate independent
@@ -670,13 +771,13 @@ arbitrarily high levels. \papersrc{\S7, p.~5} \papersrc{\S\S3--5, pp.~2--4}
 \small
 \begin{tabularx}{\linewidth}{@{}p{0.29\linewidth}Y@{}}
 \toprule
-Paper step & Proved in the Lean source \\
+Paper step & Lean declarations \\
 \midrule
 Blocks and control of evaluation \papersrc{\S2, p.~2} &
 \code{IsBlock.reach} and \code{Lconst_spec}
 \leanref{block-reach}, \leanref{coeff}. The three evaluation estimates
 \leanref{coeff-norm}, \leanref{coeff-diff}, \leanref{coeff-square}. \\[3pt]
-Multipliers and the new block \papersrc{Lemmas 3.1--3.2(a), pp.~2--3} &
+Multipliers and the next block \papersrc{Lemmas 3.1--3.2(a), pp.~2--3} &
 \code{exists_multipliers}, \code{exists_chain}, and \code{lemma2}
 \leanref{multipliers}, \leanref{chain}, \leanref{lemma2}. \\[3pt]
 Reach and Split \papersrc{Lemma 3.2(b)--(c), pp.~2--3} &
@@ -704,29 +805,33 @@ Theorem 1.1 \papersrc{\S1.1, p.~1} &
 \FloatBarrier
 \section{Evidence and reproduction}\label{sec:status}
 
-\paperclaim The manuscript credits an AI research model at Anthropic
+The manuscript credits an AI research model at Anthropic
 with producing the proof on 14 November 2026. Its AI usage statement
 reports that Anthropic researchers read and confirmed the argument
 and helped improve its presentation.
-\papersrc{AI usage statement, p.~5}
+\papersrc{AI usage statement, p.~5} Section 6 of the paper reports
+acceptance of the main theorem exports by two external kernel checkers and
+gives \code{propext}, \code{Quot.sound}, and \code{Classical.choice} as the
+only axiom dependencies. \papersrc{\S6, p.~4}
 
-\paperclaim Section 6 reports acceptance of the main theorem exports by
-two external kernel checkers and gives \code{propext}, \code{Quot.sound},
-and \code{Classical.choice} as the only axiom dependencies.
-\papersrc{\S6, p.~4}
+We compared the paper's theorem with the MathDB and Lean statements, and we
+read the cited Lean declarations and their proof bodies at the revision named
+below. We have not built the development or run its axiom report or its
+comparison check, so what this article says about the Lean proof rests on
+reading. The sources we used report internal human review at Anthropic and
+contain no independent referee report, and as of 25 December 2026 we know of
+none.
 
-\reading The available sources describe a research manuscript and
-report internal human review at Anthropic. They give no independent
-referee report. The supplied MathDB entry was checked on 10 November 2026,
-four days before the manuscript's reported proof date, so its open status
-predates the counterexample claim. The paper cites positive-answer
-preprints by Enflo and Neville from 2023. The MathDB snapshot describes
-those claims and a 2024 claim as unverified.
+MathDB listed the problem as open when the entry was checked on 10 November
+2026, four days before the manuscript's reported proof date, so that status
+predates the counterexample claim. \cite[Status snapshot]{mathdb} The paper
+also cites two preprints from 2023, by Enflo \cite{enflo23} and
+Neville \cite{neville}, that announced the opposite conclusion, a positive
+answer on Hilbert space. \papersrc{\S7, p.~5} The MathDB entry of 10 November
+describes those claims and a 2024 claim as unverified.
 \cite[Status snapshot]{mathdb}
-\papersrc{\S7, p.~5}
-\papersrc{AI usage statement, p.~5}
 
-\reading Use revision \code{6bb031d7} of the public development.
+The commands below are for revision \code{6bb031d7} of the public development.
 The invariant-subspace project pins Lean \code{4.34.1} and Mathlib at
 \code{d13f23b7}. The \code{Statement} module imports
 Mathlib and gives the propositions. \code{Challenge} imports it and has
@@ -743,7 +848,7 @@ lake build
 lake env lean scripts/PrintAxioms.lean
 \end{commandblock}
 
-\reading The challenge placeholders are expected to produce warnings.
+The challenge placeholders are expected to produce warnings.
 The axiom report lists dependencies for the three solution theorems.
 The public \code{comparator.json} names those declarations and sets
 the permitted axioms. The repository documents a Linux check that compares

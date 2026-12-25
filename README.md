@@ -5,16 +5,20 @@ An exposition of the 2026 paper that constructs a bounded operator on ℓ² with
 [Read the article (PDF)](https://github.com/cadamcat/invariant-subspace-exposition/releases/latest/download/invariant-subspace-exposition-article.pdf) · [MathDB problem #315900](https://mathdb.com/p/315900)
 
 - Author: Yao Xu.
-- Version: v1.0.0.
-- Date: 14 December 2026.
+- Version: v1.2.0.
+- Date: 25 December 2026.
 
-## Status of each part
+## Changes in v1.2.0
 
-- **Paper claim:** *A counterexample to the invariant subspace problem on ℓ²* (Theorem 1.1) constructs a bounded operator on ℓ² for which the orbit of every nonzero vector spans a dense subspace, so no nonzero proper closed invariant subspace exists.
-- **Lean:** the development `isp-hilbert-spaces` in [anthropics/formal-math](https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces) (commit `6bb031d7`) proves `onL2`, `not_ISP` and `hilbert_space_form`. We read the statements against MathDB's formulation and the paper, compared where the paper and the Lean source make different constructions, and traced the proof bodies; we have **not yet rebuilt** the development. A later version will report our build.
-- **Not established here:** independent refereeing of the paper.
+- The article (version 1.2) is rewritten without evidence labels. The text itself says where a statement comes from, and Section 6 says once what the authors report and what we checked.
+- Short explanations in words come before the hard steps: why the paper couples finite blocks, how the short chains are joined into one long chain, what Reach and Split are for, why the operators are repeated in every copy, how Fibers and Splitting move through the tower, and what stays fixed in the limit. They follow the paper's own words where it explains a step, cited by section and page; where a picture is ours, the text says so.
+- Credits that the paper gives and the article had left unnamed are added: OpenAI's construction on hyperinvariant subspaces and Xie's summary of it, which inspired the block construction, and the 2023 preprints of Enflo and Neville are now in the references.
+- A typing error in the displayed formula for Split (Section 4.4) is corrected.
+- The version number skips 1.1 to match our other expositions.
 
-Every paragraph of the article carries one of four labels: **Classical** (established literature, cited), **Paper claim** (asserted in the cited paper, with section and page), **Proved in the Lean source** (a declaration with a proof body in the pinned Lean source, checked by reading the source; we have not yet rebuilt it), and **Interpretation** (our explanation or comparison).
+## Status
+
+The paper *A counterexample to the invariant subspace problem on ℓ²* (Theorem 1.1) constructs a bounded operator on ℓ² for which the orbit of every nonzero vector spans a dense subspace, so no nonzero proper closed invariant subspace exists. The Lean development `isp-hilbert-spaces` in [anthropics/formal-math](https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces) (commit `6bb031d7`) proves `onL2`, `not_ISP` and `hilbert_space_form`. We read the statements against MathDB's formulation and the paper, compared where the paper and the Lean source make different constructions, and traced the proof bodies. We have not built the Lean development, and as of 25 December 2026 we know of no independent refereeing of the paper.
 
 This exposition is our own work and has not been peer reviewed. Our contribution is the explanation, the comparison of the MathDB, paper and Lean statements, and the map from the paper's argument to the Lean declarations. The mathematics is due to the authors cited. Developed with AI assistance.
 
